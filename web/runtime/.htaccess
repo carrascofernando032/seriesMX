@@ -1,0 +1,7 @@
+AddType text/markdown .md
+AddType application/json .json
+DirectoryIndex index.html
+
+RewriteEngine On
+RewriteRule ^$ home.php [L]
+RewriteRule ^mcp$ mcp.php [L]

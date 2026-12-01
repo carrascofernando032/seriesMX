@@ -13,3 +13,5 @@
 *.xlsx
 verificacion*
 reconsulta*
+/web/dist/
+/web/portal.zip
