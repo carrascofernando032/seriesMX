@@ -5,7 +5,7 @@
 \alias{catalogo_maestro_inegi}
 \title{Catálogo maestro del BIE de INEGI}
 \format{
-Un data frame con 89,782 filas y 20 columnas:
+Un data frame con 89,782 filas y 21 columnas:
 \describe{
 \item{\code{id_catalogo}}{Identificador de la fila en el catálogo.}
 \item{\code{clave_bie}}{Clave del indicador en la API de INEGI, como texto.}
@@ -17,6 +17,7 @@ Un data frame con 89,782 filas y 20 columnas:
 \item{\code{fecha_prueba}}{Fecha y hora de la verificación registrada, como texto.}
 \item{\code{api_ok}}{Indicador lógico del resultado de la verificación registrada.}
 \item{\code{frecuencia}}{Frecuencia registrada para el indicador.}
+  \item{`estatus`}{Etiqueta del estatus de la observación consultada.}
 }
 }
 \source{
