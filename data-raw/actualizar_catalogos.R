@@ -26,6 +26,11 @@ actualizar_catalogos <- function(archivo_bie, archivo_sie) {
   columnas_sie <- c("id_catalogo", "clave_sie", "url_base", "sectores", "ruta_sie",
                     "observaciones", "observaciones_validas", "fecha_inicial",
                     "fecha_final", "fecha_prueba", "http_estado", "api_ok", "nota", "frecuencia")
+  if (!"estatus" %in% names(catalogo_maestro_inegi)) {
+    catalogo_maestro_inegi$estatus <- NA_character_
+  }
+  columnas_bie <- c(columnas_bie, "estatus")
+  catalogo_maestro_inegi <- catalogo_maestro_inegi[columnas_bie]
   stopifnot(identical(names(catalogo_maestro_inegi), columnas_bie),
             identical(names(catalogo_maestro_banxico), columnas_sie))
   catalogo_maestro_inegi$api_ok <- logico(catalogo_maestro_inegi$api_ok)
