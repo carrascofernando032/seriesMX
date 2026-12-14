@@ -94,6 +94,20 @@ pak::pak("carrascofernando032/seriesMX")
 library(seriesMX)
 ```
 
+## Catálogos del observatorio sin conexión
+
+[Inicio](https://seriesmx.com.mx/) · [Observatorio](https://buscador.seriesmx.com.mx/#catalogo)
+
+La función conserva las rutas de los dos catálogos y agrega metadatos y enlaces a las fichas. Se puede buscar sin token después de instalar el paquete.
+
+```r
+pib <- seriesMX::catalogo_seriesmx("INEGI", texto = "pib total desestacionalizado")
+fix <- seriesMX::catalogo_seriesmx("Banxico", clave = "SF17908")
+fix[, c("ruta", "unidad", "periodicidad", "enlace")]
+```
+
+El corte de la versión 26 contiene 89,535 claves BIE y 131,512 SIE. Seis fichas SIE carecen de unidad y cifra. El campo estado_metadatos describe la respuesta de metadatos. El estatus de las observaciones no está disponible en este corte. Para actualizar valores históricos use api_bie() o api_sie() con conexión y token.
+
 ## 1. Consultar el catálogo de los indicadores del BIE (INEGI) y del SIE (Banxico) por medio del paquete seriesMX
 
 Los catálogos denominados `catalogo_maestro_banxico` y
@@ -348,10 +362,8 @@ usethis::edit_r_environ()
 tokens(token_bie = Sys.getenv("token_bie_get"),
        token_sie = Sys.getenv("token_sie_get"))
 
-#En caso de ser necesario, puede consultar los token configurados con el siguiente comando:
-
-Sys.getenv()[grep("BIE|SIE|TOKEN|INEGI|BANXICO", 
-                 names(Sys.getenv()), ignore.case = TRUE)]
+# Comprobar la configuración sin mostrar credenciales
+nzchar(Sys.getenv(c("token_bie_get", "token_sie_get")))
 ```
 
 ## 3. Descargar y graficar una o más series por medio de su clave o URL
